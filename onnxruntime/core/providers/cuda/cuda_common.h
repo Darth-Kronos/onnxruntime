@@ -100,7 +100,7 @@ class ToCudaType<Float8E5M2FNUZ> {
 
 #endif
 
-#if defined(ENABLE_FP4) && !defined(DISABLE_FLOAT4_TYPES)
+#if defined(ENABLE_FP4) && !defined(DISABLE_FLOAT4_TYPES) && defined(CUDA_VERSION) && CUDA_VERSION >= 12080
 // ENABLE_FP4 is only set if CUDA SDK version is >= 12.8
 template <>
 class ToCudaType<Float4E2M1x2> {
